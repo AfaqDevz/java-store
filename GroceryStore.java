@@ -10,7 +10,7 @@ public class GroceryStore {
     private final int[] cart = new int[products.length];
 
     public void showProducts() {
-        System.out.println("--- Products ---");
+        System.out.println("\n --- Products ---");
         for (int i = 0; i < products.length; i++) {
             Product item = products[i];
             int available = item.getStock() - cart[i];
@@ -43,9 +43,9 @@ public class GroceryStore {
         System.out.println("Removed all units of this item.");
     }
 
-    public void showBill() {
+    public int showBill() {
         int total = 0;
-        System.out.println("--- Grocery Bill ---");
+        System.out.println("\n --- Grocery Bill ---");
         for (int i = 0; i < products.length; i++) {
             if (cart[i] > 0) {
                 Product item = products[i];
@@ -59,6 +59,7 @@ public class GroceryStore {
             System.out.println("Your cart is empty.");
         }
         System.out.println("Total: Rs. " + total);
+        return total;
 
     }
 }
